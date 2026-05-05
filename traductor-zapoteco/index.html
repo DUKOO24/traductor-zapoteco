@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traductor Español – Zapoteco</title>
+  <meta name="description" content="Traductor interactivo del español al zapoteco con diccionario, pronunciación y ejemplos." />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════ -->
+<header>
+  <span class="header-emoji">🦅</span>
+  <h1>Traductor Zapoteco</h1>
+  <p>Diidxazaa · La lengua del pueblo nube</p>
+</header>
+
+<!-- ══ NAVEGACIÓN ═══════════════════════════ -->
+<nav class="tabs" role="tablist">
+  <button class="tab-btn activo" data-sec="traductor"    role="tab">🔤 Traducir</button>
+  <button class="tab-btn"        data-sec="categorias"   role="tab">📂 Categorías</button>
+  <button class="tab-btn"        data-sec="sugerir"      role="tab">💡 Sugerir</button>
+  <button class="tab-btn"        data-sec="estadisticas" role="tab">📊 Stats</button>
+</nav>
+
+<main>
+
+  <!-- ══ SECCIÓN: TRADUCTOR ══════════════════ -->
+  <section id="sec-traductor" class="seccion activa">
+
+    <!-- Palabra aleatoria -->
+    <div id="palabra-aleatoria">
+      <!-- se carga vía JS -->
+    </div>
+
+    <!-- Card de búsqueda -->
+    <div class="card">
+      <div class="dir-toggle">
+        <button class="dir-btn activo" data-dir="es-zap">🇲🇽 Español → Zapoteco</button>
+        <button class="dir-btn"        data-dir="zap-es">🌿 Zapoteco → Español</button>
+      </div>
+
+      <div class="buscador-wrap">
+        <input
+          type="text"
+          id="input-buscar"
+          placeholder="Escribe en español..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn-buscar" id="btn-buscar" title="Buscar">🔍</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading-buscar">
+      <div class="spinner"></div>
+      <span>Buscando traducción…</span>
+    </div>
+
+    <!-- Resultados -->
+    <div id="resultados"></div>
+
+  </section>
+
+  <!-- ══ SECCIÓN: CATEGORÍAS ══════════════════ -->
+  <section id="sec-categorias" class="seccion">
+
+    <!-- Panel principal de categorías -->
+    <div id="panel-categorias">
+      <div class="card" style="margin-bottom:.75rem;">
+        <h2 style="font-family:'Playfair Display',serif;color:var(--tierra);margin-bottom:1rem">
+          📂 Explora por tema
+        </h2>
+        <div class="cat-grid" id="cat-grid">
+          <div class="msg"><div class="spinner" style="display:inline-block"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel lista de palabras por categoría -->
+    <div id="panel-lista" style="display:none;">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">
+          <button
+            onclick="volverCategorias()"
+            style="background:var(--crema-dark);border:none;border-radius:8px;padding:.5rem .9rem;cursor:pointer;font-size:.9rem;font-weight:600">
+            ← Volver
+          </button>
+          <h2 id="cat-titulo" style="font-family:'Playfair Display',serif;color:var(--tierra)"></h2>
+        </div>
+        <div class="lista-palabras" id="lista-cat">
+          <div class="loading" style="display:block"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ SECCIÓN: SUGERIR ═════════════════════ -->
+  <section id="sec-sugerir" class="seccion">
+    <div class="card">
+      <h2 style="font-family:'Playfair Display',serif;color:var(--tierra);margin-bottom:.3rem">
+        💡 Sugiere una palabra
+      </h2>
+      <p style="font-size:.88rem;color:var(--texto-suave);margin-bottom:1.2rem">
+        ¿Conoces una palabra zapoteca que no está en el diccionario? ¡Ayúdanos a crecer!
+        Tu sugerencia será revisada antes de publicarse.
+      </p>
+
+      <div id="msg-sugerencia" class="alerta"></div>
+
+      <form id="form-sugerencia" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sug-espanol">Español <span style="color:red">*</span></label>
+            <input type="text" id="sug-espanol" placeholder="Ej: Cielo" required />
+          </div>
+          <div class="form-group">
+            <label for="sug-zapoteco">Zapoteco <span style="color:red">*</span></label>
+            <input type="text" id="sug-zapoteco" placeholder="Ej: Nicabe" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="sug-pron">Pronunciación (opcional)</label>
+          <input type="text" id="sug-pron" placeholder="Ej: ni-ca-be" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sug-nombre">Tu nombre (opcional)</label>
+            <input type="text" id="sug-nombre" placeholder="Nombre" />
+          </div>
+          <div class="form-group">
+            <label for="sug-email">Tu correo (opcional)</label>
+            <input type="email" id="sug-email" placeholder="correo@ejemplo.com" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-enviar">📤 Enviar sugerencia</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══ SECCIÓN: ESTADÍSTICAS ════════════════ -->
+  <section id="sec-estadisticas" class="seccion">
+    <div id="stats-cont">
+      <div class="loading" style="display:block">
+        <div class="spinner"></div>
+        <span>Cargando estadísticas…</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════════ -->
+<footer style="text-align:center;padding:1.5rem;font-size:.8rem;color:var(--texto-suave);border-top:1px solid var(--crema-dark);">
+  🦅 Preservando la lengua zapoteca &mdash; <em>Diidxazaa</em>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
